@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practica 4 - Novedades de HTML5</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fondo: #f5f7fb;
+            --texto: #20242c;
+            --principal: #0f766e;
+            --secundario: #b45309;
+            --borde: #d6dde8;
+            --panel: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            color: var(--texto);
+            background: var(--fondo);
+        }
+
+        header,
+        main,
+        footer {
+            width: min(1100px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        header {
+            padding: 28px 0 18px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            line-height: 1.2;
+            margin: 0 0 12px;
+        }
+
+        h1 {
+            color: var(--principal);
+            font-size: 2rem;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        nav a,
+        button {
+            border: 0;
+            border-radius: 6px;
+            background: var(--principal);
+            color: #ffffff;
+            cursor: pointer;
+            font-weight: 700;
+            padding: 10px 14px;
+            text-decoration: none;
+        }
+
+        nav a:hover,
+        button:hover {
+            background: #115e59;
+        }
+
+        main {
+            display: grid;
+            gap: 18px;
+            padding-bottom: 24px;
+        }
+
+        section,
+        article,
+        aside,
+        footer {
+            background: var(--panel);
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+            padding: 22px;
+        }
+
+        article {
+            border-left: 6px solid var(--principal);
+        }
+
+        figure {
+            margin: 16px 0;
+        }
+
+        figcaption {
+            color: #526070;
+            font-size: 0.95rem;
+            margin-top: 8px;
+        }
+
+        audio,
+        video,
+        canvas {
+            display: block;
+            max-width: 100%;
+            margin-top: 10px;
+        }
+
+        canvas {
+            border: 1px solid var(--borde);
+            background: #ffffff;
+        }
+
+        form {
+            display: grid;
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        label {
+            display: grid;
+            gap: 6px;
+            font-weight: 700;
+        }
+
+        input {
+            width: 100%;
+            border: 1px solid var(--borde);
+            border-radius: 6px;
+            font: inherit;
+            padding: 10px;
+        }
+
+        input[type="color"] {
+            height: 44px;
+            padding: 4px;
+        }
+
+        mark {
+            background: #fde68a;
+            color: #111827;
+            padding: 0 4px;
+        }
+
+        progress {
+            width: min(420px, 100%);
+            height: 18px;
+        }
+
+        details {
+            border-top: 1px solid var(--borde);
+            margin-top: 14px;
+            padding-top: 14px;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--secundario);
+        }
+
+        footer {
+            margin-bottom: 24px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Portal de Aprendizaje HTML5</h1>
+        <p>
+            Practica 4 de Programacion de Aplicaciones Web:
+            novedades, etiquetas semanticas, multimedia, formularios y canvas.
+        </p>
+        <nav aria-label="Menu principal">
+            <a href="#inicio">Inicio</a>
+            <a href="#multimedia">Multimedia</a>
+            <a href="#formulario">Formulario</a>
+            <a href="#canvas">Canvas</a>
+            <a href="#extra">Informacion extra</a>
+        </nav>
+    </header>
+
+    <main id="inicio">
+        <section aria-labelledby="titulo-introduccion">
+            <h2 id="titulo-introduccion">Novedades principales de HTML5</h2>
+            <article>
+                <h3>HTML5 y la estructura moderna de una pagina web</h3>
+                <p>
+                    HTML5 permite crear documentos mas claros mediante etiquetas como
+                    <mark>header, nav, main, section, article, aside y footer</mark>.
+                    Estas etiquetas ayudan a organizar el contenido y facilitan su lectura
+                    para navegadores, buscadores y tecnologias de asistencia.
+                </p>
+                <p>
+                    Esta practica fue elaborada el
+                    <time datetime="2026-08-30">30 de agosto de 2026</time>
+                    como ejercicio de exploracion de las funciones incorporadas en HTML5.
+                </p>
+                <p>
+                    Avance de revision de requisitos:
+                    <progress value="85" max="100">85%</progress>
+                </p>
+            </article>
+        </section>
+
+        <section id="multimedia" aria-labelledby="titulo-multimedia">
+            <h2 id="titulo-multimedia">Elementos multimedia</h2>
+            <p>
+                HTML5 permite reproducir audio y video sin depender de complementos externos.
+                En ambos casos se incluyen fuentes alternativas para mejorar la compatibilidad.
+            </p>
+
+            <figure>
+                <audio controls>
+                    <source src="audio/muestra.m4a" type="audio/mp4">
+                    <source src="audio/muestra.wav" type="audio/wav">
+                    Tu navegador no soporta el elemento audio.
+                </audio>
+                <figcaption>Audio de muestra usado para comprobar el elemento audio.</figcaption>
+            </figure>
+
+            <figure>
+                <video controls width="560" poster="imagenes/portada.svg">
+                    <source src="video/muestra.mp4" type="video/mp4">
+                    <source src="video/muestra_alternativa.mp4" type="video/mp4">
+                    Tu navegador no soporta el elemento video.
+                </video>
+                <figcaption>Video de presentacion con imagen de portada y fuentes alternativas.</figcaption>
+            </figure>
+        </section>
+
+        <section id="formulario" aria-labelledby="titulo-formulario">
+            <h2 id="titulo-formulario">Formulario avanzado HTML5</h2>
+            <p>
+                Los formularios de HTML5 agregan nuevos tipos de entrada y validaciones
+                nativas que ayudan a capturar datos de manera mas precisa.
+            </p>
+
+            <form action="#" method="post">
+                <label>
+                    Correo electronico:
+                    <input type="email" name="correo" placeholder="alumno@correo.com" required>
+                </label>
+
+                <label>
+                    Sitio web personal:
+                    <input type="url" name="sitio" placeholder="https://ejemplo.com">
+                </label>
+
+                <label>
+                    Edad:
+                    <input type="number" name="edad" min="15" max="80" step="1" placeholder="20" required>
+                </label>
+
+                <label>
+                    Nivel de experiencia en HTML:
+                    <input type="range" name="experiencia" min="0" max="100" value="60">
+                </label>
+
+                <label>
+                    Fecha de entrega:
+                    <input type="date" name="fecha-entrega" required>
+                </label>
+
+                <label>
+                    Color favorito para el sitio:
+                    <input type="color" name="color" value="#0f766e">
+                </label>
+
+                <label>
+                    Telefono:
+                    <input type="tel" name="telefono" placeholder="9611234567" pattern="[0-9]{10}">
+                </label>
+
+                <label>
+                    Busqueda de tema:
+                    <input type="search" name="busqueda" placeholder="Buscar etiqueta HTML5">
+                </label>
+
+                <label>
+                    Lenguaje o tecnologia relacionada:
+                    <input type="text" name="tecnologia" list="tecnologias" placeholder="Elige una opcion">
+                </label>
+                <datalist id="tecnologias">
+                    <option value="HTML5">
+                    <option value="CSS3">
+                    <option value="JavaScript">
+                    <option value="Canvas">
+                    <option value="SVG">
+                </datalist>
+
+                <button type="submit">Enviar formulario</button>
+            </form>
+        </section>
+
+        <section id="canvas" aria-labelledby="titulo-canvas">
+            <h2 id="titulo-canvas">Grafico con Canvas</h2>
+            <p>
+                El elemento canvas crea un area de dibujo que puede controlarse mediante
+                JavaScript para generar figuras, texto y graficos.
+            </p>
+            <canvas id="lienzo-html5" width="500" height="200">
+                Tu navegador no soporta el elemento canvas.
+            </canvas>
+        </section>
+
+        <aside id="extra" aria-labelledby="titulo-extra">
+            <h2 id="titulo-extra">Informacion complementaria</h2>
+            <p>
+                HTML5 tambien introdujo APIs importantes como almacenamiento local,
+                geolocalizacion, Web Workers y soporte para graficos vectoriales con SVG.
+            </p>
+            <details>
+                <summary>Ver explicacion breve de HTML5</summary>
+                <p>
+                    HTML5 es una version moderna del lenguaje HTML que simplifica la estructura
+                    de las paginas web e incorpora soporte para multimedia, formularios
+                    avanzados, graficos y nuevas APIs del navegador.
+                </p>
+            </details>
+        </aside>
+    </main>
+
+    <footer>
+        <p>
+            Elaborado por: Jonathan Gerardo Sanchez Ventura  - Licenciatura en Sistemas Computacionales -
+            Practica 4 - <time datetime="2026-08-30">30 de agosto de 2026</time>
+        </p>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('lienzo-html5');
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#0f766e';
+        ctx.fillRect(30, 35, 170, 85);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '22px Arial';
+        ctx.fillText('HTML5', 78, 88);
+
+        ctx.beginPath();
+        ctx.arc(365, 92, 56, 0, Math.PI * 2);
+        ctx.strokeStyle = '#b45309';
+        ctx.lineWidth = 6;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(250, 150);
+        ctx.lineTo(310, 40);
+        ctx.lineTo(430, 155);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(180, 83, 9, 0.18)';
+        ctx.fill();
+        ctx.strokeStyle = '#20242c';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+    </script>
+</body>
+</html>
